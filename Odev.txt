@@ -1,0 +1,6 @@
+﻿Kütüphane yönetimi
+
+Sinema bilet sistemini  bu Hybrid N-Tier mimaride geldigimiz yere kadar getirin...
+
+
+UI tarafındaki domain entity birimlerini refactor ediniz...

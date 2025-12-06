@@ -1,0 +1,28 @@
+﻿@model Category
+
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+    <div class="form-control">
+        <input type="text" asp-for="CategoryName"  />
+
+    </div>
+
+    <div class="form-control">
+        <textarea asp-for="Description" style="width:300px">
+
+        </textarea>
+
+
+
+
+
+    </div>
+
+    <div>
+        <button class="btn btn-primary">Güncelle</button>
+    </div>
+
+
+</form>

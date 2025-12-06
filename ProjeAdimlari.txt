@@ -1,0 +1,34 @@
+﻿Proje Temel bir Northwind ekolünde E-Ticaret sistemi class'ları baz alınan bir veritabanı ile birlikte düsünülmüştür...
+
+.Net Core referans konusunda artık transitif davranmaya baslamıstır...Yani bir katman baska bir katmandan referans alıyorsa o katmanın aldıgı referansları da zincirleme olarak alır...
+
+----Katmanlarımızı actıktan sonra Katmanlarımızın icerigini yazmaya baslıyoruz : 
+
+*Entities Katmanı
+
+Entities katmanında bir Kütüphane indirmeye gerek yok ihtiyacımız olan class'ları yazacagız
+
+*Conf Katmanı
+
+EF Core Sql Server kütüphanesini bu katmana indirmeliyiz ve bu katman Entities katmanından referans almalıdır...Sonra Configuration class'larımızı acıyoruz...BUrada dikkat edilmesi gereken nokta artık IEntityTypeConfiguration'dan miras alınıyor dolayısıyla bir implementation ve Polymorphism  (miras verilen class'larda ek ayarlamalar icin) durumudur...
+
+*DAL Katmanı
+
+Conf katmanından referans alıyoruz... 
+Burada ek olarak Microsoft.EntityFrameworkCore.Tools ile Microsoft.EntityFrameworkCore.Proxies kütüphanelerini indiriyoruz...(Tools migration kodları icin,  Proxies ise ilişkisel Lazy Loading icin)...Eger kütüphaneleri acıkca gözlemlemek istiyorsanız ilgili katmanın Dependencies tarafındaki Packages kısmını acıp versiyonlarını görebilirsiniz...
+
+Configuration class'larınızı, Context class'ını ve Repository'lerinizi yazınız...,
+Sonra 
+
+Bu aşamada dikkat ediniz eger farklı katmanlarla calısıp EntityFramework ile bir migration yapmaya calısıyorsanız Set as startup olarak ayarlanmıs UI katmanınızın da Microsoft.EntityFrameworkCore.Design kütüphanesini indirmesi gereklidir...Yoksa hata alırsınız
+
+Migration kodlarını yazmaya basladıgınızda Terminalde Default projenizin DAL katmanı oldugundan emin olunuz...Design kütüphanesini UI'a indirdikten sonra Dal katmanını secip terminalde migration kodlarını yazabilirsiniz :
+
+add-migration Mig1
+sonra
+update-database
+
+
+*BLL Katmanı
+
+DAL katmanından referans alıyoruz...

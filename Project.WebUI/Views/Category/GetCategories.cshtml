@@ -1,0 +1,35 @@
+﻿@model List<Category>
+
+    <h3>Yeni kategori eklemek icin <a asp-action="CreateCategory">tıklayınız</a></h3>
+
+  <div class="container">
+      <table class="table table-hover">
+          <thead>
+              <tr>
+                  <th>Id</th>
+                  <th>Isim</th>
+                  <th>Acıklama</th>
+                  <th>Status</th>
+                  <th>Güncelle</th>
+                  <th>Sil</th>
+              </tr>
+          </thead>
+          <tbody>
+
+              @foreach (Category item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.Description</td>
+                    <td>@item.Status</td>
+                    <td><a asp-action="UpdateCategory" class="btn btn-warning" asp-route-id="@item.Id">Güncelle</a></td>
+                    <td><a asp-action="DeleteCategory" class="btn btn-danger" asp-route-id="@item.Id">Sil</a></td>
+                </tr>
+            }
+
+
+          </tbody>
+
+      </table>
+  </div>
